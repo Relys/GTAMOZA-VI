@@ -10,6 +10,13 @@
 </p>
 
 <p align="center">
+  <a href="https://www.twitch.tv/relys/clip/RudeCorrectCarrotDoubleRainbow-TCxKYXY1JwpXajib">
+    <img src="docs/images/clip-thumb.jpg" alt="Watch the clip: GTA VI driven with a MOZA wheel" width="720" />
+  </a><br />
+  <sub><a href="https://www.twitch.tv/relys/clip/RudeCorrectCarrotDoubleRainbow-TCxKYXY1JwpXajib">Watch the 25-second clip on Twitch</a></sub>
+</p>
+
+<p align="center">
   If this saved you some time, you can support it on <a href="https://www.patreon.com/sylerthecreator">Patreon</a> or <a href="https://venmo.com/u/sylerclayton">Venmo</a>.
 </p>
 
