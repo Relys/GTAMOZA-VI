@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup and build guide
+    url: https://github.com/Relys/GTAMOZA-VI#readme
+    about: Install, the setup wizard, and building from source

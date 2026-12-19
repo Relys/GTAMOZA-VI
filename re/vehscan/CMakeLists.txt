@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.21)
+project(VehScan CXX)
+set(VICEHOOK_SDK "${CMAKE_CURRENT_LIST_DIR}/../../mozavi/third_party/vicehook-sdk" CACHE PATH "ViceHook SDK headers")
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
+set(VICEHOOK_LIB "${CMAKE_CURRENT_BINARY_DIR}/ViceHook.lib")
+add_custom_command(OUTPUT ${VICEHOOK_LIB}
+  COMMAND ${CMAKE_AR} /nologo /machine:x64 /def:${VICEHOOK_SDK}/ViceHook.def /out:${VICEHOOK_LIB}
+  DEPENDS ${VICEHOOK_SDK}/ViceHook.def)
+add_custom_target(vicehook_implib DEPENDS ${VICEHOOK_LIB})
+add_library(VehScan SHARED VehScan.cpp)
+add_dependencies(VehScan vicehook_implib)
+target_include_directories(VehScan PRIVATE ${VICEHOOK_SDK})
+target_link_libraries(VehScan PRIVATE ${VICEHOOK_LIB})
+target_compile_options(VehScan PRIVATE /W4 /EHa)
+set_target_properties(VehScan PROPERTIES SUFFIX ".asi")

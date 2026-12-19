@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "label": "MOZA-aligned FFB + Forza road (rev 33)",
+  "description": "Full factory restore snapshot of profiles + app settings. Unified FFB UI; column defaults aligned with Pit House / other games; Forza-busy road grain.",
+  "createdAt": "2026-11-28T00:00:00.000Z",
+  "tuningRevision": 33,
+  "profiles": {
+    "selectedProfileId": "default",
+    "tuningRevision": 33,
+    "profiles": [
+      {
+        "id": "default",
+        "name": "Default",
+        "settings": {
+          "steering": {
+            "wheelAngle": 900,
+            "sensitivity": 95,
+            "linearity": 28,
+            "deadzone": 2,
+            "saturation": 100,
+            "softLock": true,
+            "centerOffset": 0
+          },
+          "ffb": {
+            "overallStrength": 100,
+            "maximumTorque": 5.5,
+            "selfAligningTorque": 52,
+            "damping": 48,
+            "friction": 16,
+            "inertia": 18,
+            "smoothing": 12,
+            "slewRate": 60,
+            "enabled": true
+          },
+          "effects": {
+            "road": {
+              "enabled": true,
+              "strength": 82
+            },
+            "kerb": {
+              "enabled": true,
+              "strength": 94
+            },
+            "grass": {
+              "enabled": true,
+              "strength": 74
+            },
+            "suspension": {
+              "enabled": true,
+              "strength": 88
+            },
+            "wheelSlip": {
+              "enabled": true,
+              "strength": 58
+            },
+            "abs": {
+              "enabled": true,
+              "strength": 42
+            },
+            "collision": {
+              "enabled": true,
+              "strength": 88
+            },
+            "engine": {
+              "enabled": true,
+              "strength": 28
+            }
+          }
+        }
+      },
+      {
+        "id": "sports",
+        "name": "Sports",
+        "settings": {
+          "steering": {
+            "wheelAngle": 900,
+            "sensitivity": 72,
+            "linearity": 24,
+            "deadzone": 2,
+            "saturation": 100,
+            "softLock": true,
+            "centerOffset": 0
+          },
+          "ffb": {
+            "overallStrength": 100,
+            "maximumTorque": 5.5,
+            "selfAligningTorque": 46,
+            "damping": 40,
+            "friction": 14,
+            "inertia": 16,
+            "smoothing": 10,
+            "slewRate": 64,
+            "enabled": true
+          },
+          "effects": {
+            "road": {
+              "enabled": true,
+              "strength": 88
+            },
+            "kerb": {
+              "enabled": true,
+              "strength": 96
+            },
+            "grass": {
+              "enabled": true,
+              "strength": 74
+            },
+            "suspension": {
+              "enabled": true,
+              "strength": 90
+            },
+            "wheelSlip": {
+              "enabled": true,
+              "strength": 64
+            },
+            "abs": {
+              "enabled": true,
+              "strength": 42
+            },
+            "collision": {
+              "enabled": true,
+              "strength": 90
+            },
+            "engine": {
+              "enabled": true,
+              "strength": 32
+            }
+          }
+        }
+      },
+      {
+        "id": "supercars",
+        "name": "Supercars",
+        "settings": {
+          "steering": {
+            "wheelAngle": 900,
+            "sensitivity": 68,
+            "linearity": 34,
+            "deadzone": 2,
+            "saturation": 100,
+            "softLock": true,
+            "centerOffset": 0
+          },
+          "ffb": {
+            "overallStrength": 100,
+            "maximumTorque": 5.5,
+            "selfAligningTorque": 56,
+            "damping": 52,
+            "friction": 16,
+            "inertia": 18,
+            "smoothing": 12,
+            "slewRate": 58,
+            "enabled": true
+          },
+          "effects": {
+            "road": {
+              "enabled": true,
+              "strength": 80
+            },
+            "kerb": {
+              "enabled": true,
+              "strength": 94
+            },
+            "grass": {
+              "enabled": true,
+              "strength": 74
+            },
+            "suspension": {
+              "enabled": true,
+              "strength": 90
+            },
+            "wheelSlip": {
+              "enabled": true,
+              "strength": 52
+            },
+            "abs": {
+              "enabled": true,
+              "strength": 40
+            },
+            "collision": {
+              "enabled": true,
+              "strength": 92
+            },
+            "engine": {
+              "enabled": true,
+              "strength": 26
+            }
+          }
+        }
+      },
+      {
+        "id": "drift",
+        "name": "Drift",
+        "settings": {
+          "steering": {
+            "wheelAngle": 1080,
+            "sensitivity": 100,
+            "linearity": 22,
+            "deadzone": 0,
+            "saturation": 100,
+            "softLock": true,
+            "centerOffset": 0
+          },
+          "ffb": {
+            "overallStrength": 96,
+            "maximumTorque": 5.5,
+            "selfAligningTorque": 40,
+            "damping": 18,
+            "friction": 10,
+            "inertia": 10,
+            "smoothing": 12,
+            "slewRate": 62,
+            "enabled": true
+          },
+          "effects": {
+            "road": {
+              "enabled": true,
+              "strength": 75
+            },
+            "kerb": {
+              "enabled": true,
+              "strength": 90
+            },
+            "grass": {
+              "enabled": true,
+              "strength": 74
+            },
+            "suspension": {
+              "enabled": true,
+              "strength": 78
+            },
+            "wheelSlip": {
+              "enabled": true,
+              "strength": 95
+            },
+            "abs": {
+              "enabled": true,
+              "strength": 45
+            },
+            "collision": {
+              "enabled": true,
+              "strength": 78
+            },
+            "engine": {
+              "enabled": true,
+              "strength": 55
+            }
+          }
+        }
+      },
+      {
+        "id": "offroad",
+        "name": "Offroad",
+        "settings": {
+          "steering": {
+            "wheelAngle": 900,
+            "sensitivity": 52,
+            "linearity": 32,
+            "deadzone": 3,
+            "saturation": 100,
+            "softLock": true,
+            "centerOffset": 0
+          },
+          "ffb": {
+            "overallStrength": 100,
+            "maximumTorque": 5.5,
+            "selfAligningTorque": 60,
+            "damping": 44,
+            "friction": 22,
+            "inertia": 20,
+            "smoothing": 16,
+            "slewRate": 50,
+            "enabled": true
+          },
+          "effects": {
+            "road": {
+              "enabled": true,
+              "strength": 86
+            },
+            "kerb": {
+              "enabled": true,
+              "strength": 94
+            },
+            "grass": {
+              "enabled": true,
+              "strength": 95
+            },
+            "suspension": {
+              "enabled": true,
+              "strength": 96
+            },
+            "wheelSlip": {
+              "enabled": true,
+              "strength": 78
+            },
+            "abs": {
+              "enabled": true,
+              "strength": 42
+            },
+            "collision": {
+              "enabled": true,
+              "strength": 95
+            },
+            "engine": {
+              "enabled": true,
+              "strength": 40
+            }
+          }
+        }
+      }
+    ]
+  },
+  "appSettings": {
+    "theme": "dark",
+    "locale": "ru",
+    "startWithWindows": false,
+    "minimizeToTray": true,
+    "selectedProfileId": "default",
+    "pedalAxisMap": {
+      "throttle": 2,
+      "brake": 5,
+      "clutch": 7
+    },
+    "pedalFloors": {
+      "throttle": {
+        "axis": 2,
+        "rest": 32768,
+        "extreme": 32767,
+        "dir": 1,
+        "maxTravel": 64000
+      },
+      "brake": {
+        "axis": 5,
+        "rest": 32768,
+        "extreme": 32767,
+        "dir": 1,
+        "maxTravel": 64000
+      },
+      "clutch": {
+        "axis": 7,
+        "rest": 32768,
+        "extreme": 32767,
+        "dir": 1,
+        "maxTravel": 64000
+      }
+    }
+  }
+}
