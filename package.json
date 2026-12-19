@@ -1,6 +1,6 @@
 {
   "name": "gtamoza-vi",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "GTAMOZA-VI: MOZA wheel force feedback and driving model for GTA VI (MozaVI plugin + desktop app), based on GTA Moza Drive",
   "author": "Relys (GTA VI port); Goblin_Thug (GTA Moza Drive)",
   "main": "dist-electron/main.js",
