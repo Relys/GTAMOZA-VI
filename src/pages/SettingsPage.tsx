@@ -1,5 +1,6 @@
 import { Button, Card, Select, Toggle } from '../components'
 import { useToast } from '../components/Toast'
+import { APP_CONFIG } from '../config'
 import { translate } from '../i18n/messages'
 import { useI18n } from '../i18n/useI18n'
 import { useAppStore } from '../stores/AppStore'
@@ -108,6 +109,17 @@ export function SettingsPage() {
         <div className="field-row">
           <span className="field-label">{t('settings.currentVersion')}</span>
           <strong>{version}</strong>
+        </div>
+        <div className="field-row">
+          <span className="field-label">{t('settings.support')}</span>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <Button size="sm" variant="ghost" onClick={() => void window.gtamoza?.openExternal(APP_CONFIG.support.patreonUrl)}>
+              Patreon
+            </Button>
+            <Button size="sm" variant="ghost" onClick={() => void window.gtamoza?.openExternal(APP_CONFIG.support.venmoUrl)}>
+              Venmo
+            </Button>
+          </div>
         </div>
       </Card>
     </div>

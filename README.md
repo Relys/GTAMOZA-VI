@@ -9,6 +9,10 @@
   force feedback · manual and automatic gearboxes · clutch, H-shifter and handbrake · first-person driving
 </p>
 
+<p align="center">
+  If this saved you some time, you can support it on <a href="https://www.patreon.com/sylerthecreator">Patreon</a> or <a href="https://venmo.com/u/sylerclayton">Venmo</a>.
+</p>
+
 GTAMOZA-VI is two parts that work together:
 
 - **MozaVI** (`mozavi/`), a plugin that runs inside GTA VI. It feeds your wheel, pedals and shifter to the car, runs

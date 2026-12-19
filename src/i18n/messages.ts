@@ -312,6 +312,7 @@ const en = {
   'settings.minimizeToTrayHint': 'Keep running in the tray instead of closing.',
   'settings.about': 'About',
   'settings.currentVersion': 'Current version',
+  'settings.support': 'If this saved you some time, you can support it on Patreon or Venmo.',
 
   'wheelbase.title': 'Wheelbase',
   'wheelbase.subtitle': "The R5's own settings (Pit House's wheelbase page), read and written directly. Pit House must be closed.",
@@ -727,6 +728,7 @@ const ru: Record<MessageKey, string> = {
   'settings.minimizeToTrayHint': 'Оставлять в трее вместо закрытия.',
   'settings.about': 'О программе',
   'settings.currentVersion': 'Текущая версия',
+  'settings.support': 'Если мод пригодился, можно поддержать автора на Patreon или Venmo.',
 
   'wheelbase.title': 'База руля',
   'wheelbase.subtitle': 'Собственные настройки R5 (страница базы в Pit House), чтение и запись напрямую. Pit House должен быть закрыт.',

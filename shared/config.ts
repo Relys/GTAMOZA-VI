@@ -22,4 +22,8 @@ export const APP_CONFIG = {
     releasesUrl: GITHUB_RELEASES_URL,
   },
   viceHookUrl: VICEHOOK_URL,
+  support: {
+    patreonUrl: 'https://www.patreon.com/sylerthecreator',
+    venmoUrl: 'https://venmo.com/u/sylerclayton',
+  },
 } as const
