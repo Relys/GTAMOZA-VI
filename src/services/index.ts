@@ -10,7 +10,7 @@ import {
 
 /**
  * Central service locator.
- * MOZA = HID bridge. GTA = UDP Story Mode plugin when enabled.
+ * MOZA = HID bridge. GTA = UDP from MozaVI in the game.
  */
 export const services = {
   device: new MozaDeviceService(),
@@ -23,7 +23,7 @@ export const services = {
   updates: new ElectronUpdateService(),
 }
 
-/** @deprecated demo simulation removed — GTA comes from the Story Mode plugin. */
+/** @deprecated demo simulation removed — GTA comes from MozaVI. */
 export function setMockSimulation(_enabled: boolean) {
   /* no-op */
 }

@@ -50,7 +50,7 @@ const en = {
   'dashboard.linkGtaOff': 'Not connected',
   'dashboard.linkGtaPortBusy':
     'Another GTA Moza Drive is already running (including npm run dev). Close it, then reopen this app.',
-  'dashboard.waitBadge': 'Start Story Mode with GTAMOZA enabled in Settings.',
+  'dashboard.waitBadge': 'Start GTA VI with MozaVI in the mods folder (see Setup).',
   'dashboard.hardwareReady':
     'MOZA base detected. Turn the wheel and press pedals to verify live input.',
   'dashboard.hardwareMissing':
@@ -465,7 +465,7 @@ const ru: Record<MessageKey, string> = {
   'dashboard.linkGtaOff': 'Нет связи',
   'dashboard.linkGtaPortBusy':
     'Уже запущено другое окно GTA Moza Drive (в том числе npm run dev). Закрой его и открой это приложение снова.',
-  'dashboard.waitBadge': 'Запусти Story Mode — перед этим включи GTAMOZA в Настройках.',
+  'dashboard.waitBadge': 'Запусти GTA VI с MozaVI в папке mods (см. Настройку).',
   'dashboard.hardwareReady':
     'База MOZA найдена. Крути руль и жми педали — проверь живой ввод.',
   'dashboard.hardwareMissing':
