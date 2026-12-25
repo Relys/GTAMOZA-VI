@@ -175,9 +175,9 @@ const en = {
   // MozaVI port (local change): FFB model choice and ikt's FFB model (IktFfbPanel)
   'ikt.modelTitle': 'Force feedback model',
   'ikt.modelSubtitle':
-    "Bridge is today's model. ikt is the Manual Transmission mod's model, fed by MozaVI's FFB packet (GTA VI). With ikt, only Game FFB enabled and Overall strength above apply; the column and effect sliders are the bridge model's.",
+    "ikt (the default) is the Manual Transmission mod's model, fed by MozaVI's FFB packet (GTA VI). Bridge is the app's own older model. With ikt, only Game FFB enabled and Overall strength above apply; the column and effect sliders are the bridge model's.",
   'ikt.model': 'Model',
-  'ikt.modelBridge': 'Bridge (today)',
+  'ikt.modelBridge': 'Bridge (older)',
   'ikt.modelIkt': 'ikt (Manual Transmission)',
   'ikt.liveTitle': 'Live (ikt)',
   'ikt.stateOff': 'Bridge model plays.',
@@ -591,9 +591,9 @@ const ru: Record<MessageKey, string> = {
   // MozaVI port (local change): выбор модели FFB и модель ikt (IktFfbPanel)
   'ikt.modelTitle': 'Модель обратной связи',
   'ikt.modelSubtitle':
-    'Bridge — текущая модель. ikt — модель мода Manual Transmission по FFB-пакету MozaVI (GTA VI). С ikt действуют только «Игровой FFB включён» и «Общая сила» выше; ползунки колонки и эффектов относятся к модели bridge.',
+    'ikt (по умолчанию) — модель мода Manual Transmission по FFB-пакету MozaVI (GTA VI). Bridge — прежняя модель приложения. С ikt действуют только «Игровой FFB включён» и «Общая сила» выше; ползунки колонки и эффектов относятся к модели bridge.',
   'ikt.model': 'Модель',
-  'ikt.modelBridge': 'Bridge (как сейчас)',
+  'ikt.modelBridge': 'Bridge (прежняя)',
   'ikt.modelIkt': 'ikt (Manual Transmission)',
   'ikt.liveTitle': 'Сейчас (ikt)',
   'ikt.stateOff': 'Играет модель bridge.',

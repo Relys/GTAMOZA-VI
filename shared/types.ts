@@ -197,7 +197,10 @@ export type IktSatSource = 'body' | 'gameSlip' | 'gameForce'
 // found it drove "a lot better" than 'body' (ikt's own model), which stays an option.
 export const DEFAULT_SAT_SOURCE: IktSatSource = 'gameForce'
 
-/** MozaVI port (local change): ikt's defaults (ScriptSettings.hpp), model left on today's bridge. */
+/**
+ * MozaVI port (local change): ikt's defaults (ScriptSettings.hpp), for the "ikt defaults" button and for values missing
+ * in an older settings.json (which stays on the bridge model). A fresh install starts on SHIPPED_IKT_FFB.
+ */
 export const DEFAULT_IKT_FFB: IktFfbSettings = {
   model: 'bridge',
   satAmpMult: 1.0,
@@ -217,6 +220,31 @@ export const DEFAULT_IKT_FFB: IktFfbSettings = {
   antiDeadForce: 0,
   lutFile: '',
   satSource: DEFAULT_SAT_SOURCE,
+}
+
+/**
+ * The force model a fresh install starts on (2026-12-24): ikt's model with the strengths the Outback profile was tuned
+ * with. Without MozaVI's force packet the app falls back to the bridge model by itself.
+ */
+export const SHIPPED_IKT_FFB: IktFfbSettings = {
+  model: 'ikt',
+  satAmpMult: 0.75,
+  responseCurve: 1,
+  ffbProfile: 0,
+  slipOptMin: 7.5,
+  slipOptMinMult: 1.6,
+  slipOptMax: 25,
+  slipOptMaxMult: 1,
+  damperMax: 60,
+  damperMin: 15,
+  damperMinSpeed: 8,
+  detailMult: 2,
+  detailLim: 5000,
+  detailMaw: 3,
+  collisionMult: 1.5,
+  antiDeadForce: 0,
+  lutFile: '',
+  satSource: 'gameForce',
 }
 
 /** MozaVI port (local change): live readout of ikt's model (ikt's DEBUG DisplayInfo "Ground FFB" and FFB bar). */
@@ -258,7 +286,7 @@ export type AppSettings = {
   selectedProfileId: string
   pedalAxisMap: PedalAxisMap
   pedalFloors: PedalFloors
-  /** MozaVI port (local change): FFB model choice and ikt's FFB settings (default: today's bridge model). */
+  /** MozaVI port (local change): FFB model choice and ikt's FFB settings (default: SHIPPED_IKT_FFB). */
   iktFfb: IktFfbSettings
   /** MozaVI port (local change, 2026-12-17): which parts are fitted (the Hardware card). */
   hardware: HardwareSettings
@@ -388,6 +416,49 @@ export const DEFAULT_EFFECTS: EffectsSettings = {
   engine: { enabled: true, strength: 28 },
 }
 
+/** The profile a fresh install starts on; it cannot be deleted. */
+export const DEFAULT_PROFILE_ID = 'outback'
+
+/**
+ * The Outback profile, tuned in GTA VI on a MOZA R5: linear 1000 deg steering, light road texture, no engine buzz.
+ * Shipped as the default profile since 2026-12-24.
+ */
+export function createOutbackProfileSettings(): ProfileSettings {
+  return {
+    steering: {
+      wheelAngle: 1000,
+      sensitivity: 50,
+      linearity: 72,
+      deadzone: 0,
+      saturation: 100,
+      softLock: true,
+      centerOffset: 0,
+    },
+    ffb: {
+      overallStrength: 100,
+      maximumTorque: 5,
+      selfAligningTorque: 85,
+      damping: 55,
+      friction: 14,
+      inertia: 10,
+      smoothing: 18,
+      slewRate: 60,
+      enabled: true,
+      gripLoss: 60,
+    },
+    effects: {
+      road: { enabled: true, strength: 30 },
+      kerb: { enabled: true, strength: 45 },
+      grass: { enabled: true, strength: 55 },
+      suspension: { enabled: true, strength: 40 },
+      wheelSlip: { enabled: true, strength: 50 },
+      abs: { enabled: true, strength: 38 },
+      collision: { enabled: true, strength: 88 },
+      engine: { enabled: true, strength: 0 },
+    },
+  }
+}
+
 /** Stored in profiles.json — bump to re-apply DEFAULT_* / builtin FFB presets. */
 export const FFB_TUNE_REVISION = 33
 
@@ -404,10 +475,10 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   locale: 'en',
   startWithWindows: false,
   minimizeToTray: true,
-  selectedProfileId: 'default',
+  selectedProfileId: DEFAULT_PROFILE_ID,
   pedalAxisMap: { ...DEFAULT_PEDAL_AXIS_MAP },
   pedalFloors: { ...DEFAULT_PEDAL_FLOORS },
-  iktFfb: { ...DEFAULT_IKT_FFB },
+  iktFfb: { ...SHIPPED_IKT_FFB },
   hardware: { ...DEFAULT_HARDWARE },
   setupDone: false,
   modsDir: '',

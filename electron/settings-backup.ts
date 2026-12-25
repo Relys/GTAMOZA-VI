@@ -5,7 +5,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { app } from 'electron'
-import type { AppSettings, Profile, ProfileSettings, ProfilesStore } from './types'
+import { DEFAULT_PROFILE_ID, type AppSettings, type Profile, type ProfileSettings, type ProfilesStore } from './types'
 import { loadProfiles, saveProfiles } from './profile-store'
 import { loadSettings, saveSettings } from './settings-store'
 
@@ -98,7 +98,7 @@ export function restoreProfilesFromBackup(): ProfilesStore {
     backup.profiles.selectedProfileId &&
     restored.some((p) => p.id === backup.profiles.selectedProfileId)
       ? backup.profiles.selectedProfileId
-      : restored[0]?.id ?? 'default'
+      : restored[0]?.id ?? DEFAULT_PROFILE_ID
 
   return saveProfiles({
     profiles: restored,
@@ -117,7 +117,7 @@ export function restoreAppSettingsFromBackup(): AppSettings {
   return saveSettings({
     ...patch,
     selectedProfileId:
-      patch.selectedProfileId ?? current.selectedProfileId ?? 'default',
+      patch.selectedProfileId ?? current.selectedProfileId ?? DEFAULT_PROFILE_ID,
   })
 }
 

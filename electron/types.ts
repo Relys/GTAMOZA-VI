@@ -14,6 +14,8 @@ export {
   type IktFfbSettings,
   type IktFfbDebug,
   createDefaultProfileSettings,
+  createOutbackProfileSettings,
+  DEFAULT_PROFILE_ID,
   type AppTheme,
   type AppLocale,
   type SteeringSettings,

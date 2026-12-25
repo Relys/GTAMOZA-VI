@@ -5,57 +5,58 @@
   "createdAt": "2026-11-28T00:00:00.000Z",
   "tuningRevision": 33,
   "profiles": {
-    "selectedProfileId": "default",
+    "selectedProfileId": "outback",
     "tuningRevision": 33,
     "profiles": [
       {
-        "id": "default",
-        "name": "Default",
+        "id": "outback",
+        "name": "Outback",
         "settings": {
           "steering": {
-            "wheelAngle": 900,
-            "sensitivity": 95,
-            "linearity": 28,
-            "deadzone": 2,
+            "wheelAngle": 1000,
+            "sensitivity": 50,
+            "linearity": 72,
+            "deadzone": 0,
             "saturation": 100,
             "softLock": true,
             "centerOffset": 0
           },
           "ffb": {
             "overallStrength": 100,
-            "maximumTorque": 5.5,
-            "selfAligningTorque": 52,
-            "damping": 48,
-            "friction": 16,
-            "inertia": 18,
-            "smoothing": 12,
+            "maximumTorque": 5,
+            "selfAligningTorque": 85,
+            "damping": 55,
+            "friction": 14,
+            "inertia": 10,
+            "smoothing": 18,
             "slewRate": 60,
-            "enabled": true
+            "enabled": true,
+            "gripLoss": 60
           },
           "effects": {
             "road": {
               "enabled": true,
-              "strength": 82
+              "strength": 30
             },
             "kerb": {
               "enabled": true,
-              "strength": 94
+              "strength": 45
             },
             "grass": {
               "enabled": true,
-              "strength": 74
+              "strength": 55
             },
             "suspension": {
               "enabled": true,
-              "strength": 88
+              "strength": 40
             },
             "wheelSlip": {
               "enabled": true,
-              "strength": 58
+              "strength": 50
             },
             "abs": {
               "enabled": true,
-              "strength": 42
+              "strength": 38
             },
             "collision": {
               "enabled": true,
@@ -63,7 +64,7 @@
             },
             "engine": {
               "enabled": true,
-              "strength": 28
+              "strength": 0
             }
           }
         }
@@ -315,7 +316,27 @@
     "locale": "ru",
     "startWithWindows": false,
     "minimizeToTray": true,
-    "selectedProfileId": "default",
+    "iktFfb": {
+      "model": "ikt",
+      "satAmpMult": 0.75,
+      "responseCurve": 1,
+      "ffbProfile": 0,
+      "slipOptMin": 7.5,
+      "slipOptMinMult": 1.6,
+      "slipOptMax": 25,
+      "slipOptMaxMult": 1,
+      "damperMax": 60,
+      "damperMin": 15,
+      "damperMinSpeed": 8,
+      "detailMult": 2,
+      "detailLim": 5000,
+      "detailMaw": 3,
+      "collisionMult": 1.5,
+      "antiDeadForce": 0,
+      "lutFile": "",
+      "satSource": "gameForce"
+    },
+    "selectedProfileId": "outback",
     "pedalAxisMap": {
       "throttle": 2,
       "brake": 5,

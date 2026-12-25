@@ -18,7 +18,7 @@ import type {
   ProfileSettings,
   ProfilesStore,
 } from '../types'
-import { DEFAULT_APP_SETTINGS, createDefaultProfileSettings } from '../../shared/types'
+import { DEFAULT_APP_SETTINGS, DEFAULT_PROFILE_ID, createOutbackProfileSettings } from '../../shared/types'
 import { syncI18nLocale } from '../i18n/useI18n'
 
 type AppStoreValue = {
@@ -67,10 +67,10 @@ export function AppStoreProvider({ children }: { children: ReactNode }) {
   const [systemDark, setSystemDark] = useState(true)
   const [profiles, setProfiles] = useState<ProfilesStore>({
     profiles: [],
-    selectedProfileId: 'default',
+    selectedProfileId: DEFAULT_PROFILE_ID,
   })
   const [activeSettings, setActiveSettings] = useState<ProfileSettings>(
-    createDefaultProfileSettings(),
+    createOutbackProfileSettings(),
   )
   const [dirty, setDirty] = useState(false)
   const [device, setDevice] = useState<DeviceStatus>({

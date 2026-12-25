@@ -1,14 +1,25 @@
 import type { ProfileService, SettingsService, UpdateService } from '../ProfileService'
 import type { AppSettings, Profile, ProfileSettings, ProfilesStore } from '../../types'
-import { DEFAULT_APP_SETTINGS, createDefaultProfileSettings } from '../../../shared/types'
+import {
+  DEFAULT_APP_SETTINGS,
+  DEFAULT_PROFILE_ID,
+  createDefaultProfileSettings,
+  createOutbackProfileSettings,
+} from '../../../shared/types'
 
 function memoryProfiles(): ProfilesStore {
   const stamp = new Date().toISOString()
   const settings = createDefaultProfileSettings()
   return {
-    selectedProfileId: 'default',
+    selectedProfileId: DEFAULT_PROFILE_ID,
     profiles: [
-      { id: 'default', name: 'Default', settings, createdAt: stamp, updatedAt: stamp },
+      {
+        id: 'outback',
+        name: 'Outback',
+        settings: createOutbackProfileSettings(),
+        createdAt: stamp,
+        updatedAt: stamp,
+      },
       {
         id: 'sports',
         name: 'Sports',
@@ -81,7 +92,7 @@ export class ElectronProfileService implements ProfileService {
       this.fallback = {
         profiles: this.fallback.profiles.filter((p) => p.id !== id),
         selectedProfileId:
-          this.fallback.selectedProfileId === id ? 'default' : this.fallback.selectedProfileId,
+          this.fallback.selectedProfileId === id ? DEFAULT_PROFILE_ID : this.fallback.selectedProfileId,
       }
       return this.fallback
     }

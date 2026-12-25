@@ -3,8 +3,10 @@ import path from 'node:path'
 import { app } from 'electron'
 import {
   createDefaultProfileSettings,
+  createOutbackProfileSettings,
   DEFAULT_EFFECTS,
   DEFAULT_FFB,
+  DEFAULT_PROFILE_ID,
   DEFAULT_STEERING,
   FFB_TUNE_REVISION,
   type Profile,
@@ -28,9 +30,15 @@ function makeId() {
 
 function createBuiltinProfiles(): Profile[] {
   const stamp = nowIso()
-  // All presets start from DEFAULT_* (current Default baseline), then diverge by role.
+  // Outback ships as the default profile. The other presets start from DEFAULT_*, then diverge by role.
   const builtins: Array<{ id: string; name: string; tweak?: (s: ProfileSettings) => void }> = [
-    { id: 'default', name: 'Default' },
+    {
+      id: 'outback',
+      name: 'Outback',
+      tweak: (s) => {
+        Object.assign(s, createOutbackProfileSettings())
+      },
+    },
     {
       id: 'sports',
       name: 'Sports',
@@ -134,6 +142,25 @@ function createBuiltinProfiles(): Profile[] {
   })
 }
 
+/**
+ * The old "Default" preset (id 'default'), shipped until 2026-12-24 and replaced by Outback, still as it came: from the
+ * presets (ABS 38) or from the factory backup (ABS 42). One the user has changed is theirs and stays, as any profile.
+ */
+function isUntouchedOldDefault(p: Profile): boolean {
+  if (p.id !== 'default') return false
+  const d = createDefaultProfileSettings()
+  const same = (a: object, b: object) =>
+    Object.entries(b).every(([k, v]) => (a as Record<string, unknown>)[k] === v)
+  return (
+    same(p.settings.steering, d.steering) &&
+    same(p.settings.ffb, d.ffb) &&
+    (Object.keys(d.effects) as Array<keyof typeof d.effects>).every((id) => {
+      const e = p.settings.effects[id]
+      return same(e, d.effects[id]) || (id === 'abs' && e.enabled && e.strength === 42)
+    })
+  )
+}
+
 function normalizeProfile(raw: Partial<Profile>): Profile | null {
   if (!raw || typeof raw.id !== 'string' || typeof raw.name !== 'string') return null
   const base = createDefaultProfileSettings()
@@ -157,7 +184,7 @@ function normalizeProfile(raw: Partial<Profile>): Profile | null {
 function normalizeStore(raw: Partial<ProfilesStore> | null | undefined): ProfilesStore {
   const defaults = createBuiltinProfiles()
   const parsed = Array.isArray(raw?.profiles)
-    ? (raw!.profiles.map(normalizeProfile).filter(Boolean) as Profile[])
+    ? (raw!.profiles.map(normalizeProfile).filter((p) => p && !isUntouchedOldDefault(p)) as Profile[])
     : []
 
   const byId = new Map<string, Profile>()
@@ -169,7 +196,7 @@ function normalizeStore(raw: Partial<ProfilesStore> | null | undefined): Profile
     typeof raw?.selectedProfileId === 'string' &&
     profiles.some((p) => p.id === raw.selectedProfileId)
       ? raw.selectedProfileId
-      : 'default'
+      : DEFAULT_PROFILE_ID
 
   const prevRev = typeof raw?.tuningRevision === 'number' ? raw.tuningRevision : 0
   let tuningRevision = prevRev
@@ -235,11 +262,11 @@ export function saveProfiles(store: ProfilesStore): ProfilesStore {
 export function createProfile(name: string, _fromId?: string): ProfilesStore {
   const store = loadProfiles()
   const stamp = nowIso()
-  // Always start from factory DEFAULT_* (current Default baseline) — not a clone of the active profile.
+  // Always start from the shipped default profile (Outback) — not a clone of the active profile.
   const profile: Profile = {
     id: makeId(),
     name: name.trim() || 'New Profile',
-    settings: createDefaultProfileSettings(),
+    settings: createOutbackProfileSettings(),
     createdAt: stamp,
     updatedAt: stamp,
   }
@@ -251,10 +278,10 @@ export function createProfile(name: string, _fromId?: string): ProfilesStore {
 
 export function deleteProfile(id: string): ProfilesStore {
   const store = loadProfiles()
-  if (id === 'default') return store
+  if (id === DEFAULT_PROFILE_ID) return store
   store.profiles = store.profiles.filter((p) => p.id !== id)
   if (store.selectedProfileId === id) {
-    store.selectedProfileId = 'default'
+    store.selectedProfileId = DEFAULT_PROFILE_ID
   }
   return writeStore(store)
 }
@@ -309,12 +336,12 @@ export function resetProfile(id: string): ProfilesStore {
     /* fall through */
   }
 
-  // Builtin presets (Sports / Drift / …) restore their template; everything else → factory Default.
+  // Builtin presets (Sports / Drift / …) restore their template; everything else → the shipped default (Outback).
   const builtins = createBuiltinProfiles()
   const builtin = builtins.find((p) => p.id === id)
   profile.settings = builtin
     ? structuredClone(builtin.settings)
-    : createDefaultProfileSettings()
+    : createOutbackProfileSettings()
   profile.updatedAt = nowIso()
   return writeStore(store)
 }

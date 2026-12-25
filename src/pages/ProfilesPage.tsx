@@ -3,6 +3,7 @@ import { Button, Card, Input, Modal } from '../components'
 import { useToast } from '../components/Toast'
 import { useI18n } from '../i18n/useI18n'
 import { useAppStore } from '../stores/AppStore'
+import { DEFAULT_PROFILE_ID } from '../../shared/types'
 
 export function ProfilesPage() {
   const {
@@ -111,7 +112,7 @@ export function ProfilesPage() {
                   <Button
                     size="sm"
                     variant="danger"
-                    disabled={profile.id === 'default'}
+                    disabled={profile.id === DEFAULT_PROFILE_ID}
                     onClick={() => {
                       setTargetId(profile.id)
                       setDeleteOpen(true)

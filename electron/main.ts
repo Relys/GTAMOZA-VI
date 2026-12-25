@@ -188,6 +188,7 @@ function registerIpc() {
     syncMozaFromSelectedProfile()
     if (result.settings.pedalAxisMap) setMozaPedalAxisMap(result.settings.pedalAxisMap)
     if (result.settings.pedalFloors) setMozaPedalFloors(result.settings.pedalFloors)
+    setGtaFfbContext({ ikt: result.settings.iktFfb })
     return result
   })
 
@@ -332,7 +333,7 @@ if (!gotSingleInstanceLock) {
     initGtaTelemetryBridge()
     setMozaPedalAxisMap(settings.pedalAxisMap)
     setMozaPedalFloors(settings.pedalFloors)
-    // MozaVI port (local change): FFB model choice / ikt's FFB settings (default: the bridge model)
+    // MozaVI port (local change): FFB model choice / ikt's FFB settings (default: SHIPPED_IKT_FFB)
     setGtaFfbContext({ ikt: settings.iktFfb })
     // MozaVI port (local change, 2026-12-17): the Hardware card; what it sees in use is saved
     setHardwareSettings(settings.hardware, (patch) => {
